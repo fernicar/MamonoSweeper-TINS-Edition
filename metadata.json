@@ -1,0 +1,6 @@
+{
+  "name": "Mamono Sweeper",
+  "description": "A retro pixel-art RPG logic puzzle hybrid where clues reveal the sum of adjacent monster levels. Hunt monsters, gain EXP, level up, and clear the dungeon.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

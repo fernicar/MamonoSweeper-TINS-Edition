@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: "Silkscreen", monospace;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #0f1218;
+    color: #eef0f5;
+    font-family: var(--font-sans);
+    overscroll-behavior: none;
+  }
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+@keyframes pixel-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-pixel-bob {
+  animation: pixel-bob 1.6s steps(2, end) infinite;
+}
+
+@keyframes level-flash {
+  0% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-level-flash {
+  animation: level-flash 0.55s ease-out forwards;
+}
+
+@keyframes damage-shake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(-6px, 2px, 0);
+  }
+  40% {
+    transform: translate3d(6px, -2px, 0);
+  }
+  60% {
+    transform: translate3d(-4px, 1px, 0);
+  }
+  80% {
+    transform: translate3d(3px, -1px, 0);
+  }
+}
+
+.animate-damage-shake {
+  animation: damage-shake 0.28s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pixel-bob,
+  .animate-level-flash,
+  .animate-damage-shake {
+    animation: none !important;
+  }
+}
